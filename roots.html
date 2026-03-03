@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知识索引 - 腾讯云SSL证书学习站</title>
+
+  <!-- SEO 基础 -->
+  <meta name="description" content="腾讯云SSL证书知识点完整索引，支持搜索和分类筛选，快速定位所需的SSL证书技术知识。">
+  <meta name="keywords" content="腾讯云SSL证书,索引,搜索,分类,知识目录,HTTPS">
+  <meta name="author" content="腾讯云SSL证书学习站">
+  <meta name="language" content="zh-CN">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://learn-ssl.vercel.app/roots.html">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="知识索引 - 腾讯云SSL证书学习站">
+  <meta property="og:description" content="腾讯云SSL证书知识点完整索引，支持搜索和分类筛选，快速定位所需的SSL证书技术知识。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://learn-ssl.vercel.app/roots.html">
+  <meta property="og:image" content="https://learn-ssl.vercel.app/icon-512.png">
+
+  <!-- PWA 支持 -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#3B82F6">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="apple-touch-icon" href="icon-192.png">
+
+  <!-- 字体和样式 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/minimal.css">
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="nav">
+    <div class="container">
+      <div class="nav-content">
+        <a href="index.html" class="nav-brand">腾讯云SSL证书学习站</a>
+        <ul class="nav-links">
+          <li><a href="learn.html" class="nav-link">学习</a></li>
+          <li><a href="flashcard.html" class="nav-link">闪卡</a></li>
+          <li><a href="roots.html" class="nav-link active">索引</a></li>
+          <li><a href="progress.html" class="nav-link">进度</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 主要内容 -->
+  <div class="container spacing-lg">
+    <!-- 页面标题 -->
+    <div class="index-header">
+      <h1 class="index-title">知识索引</h1>
+      <p class="index-subtitle">浏览和搜索所有腾讯云SSL证书知识点</p>
+    </div>
+
+    <!-- 搜索框 -->
+    <div class="search-section">
+      <input 
+        type="text" 
+        class="search-box" 
+        placeholder="搜索知识点名称、描述或关键词..." 
+        id="searchInput"
+        oninput="filterItems()"
+      >
+    </div>
+
+    <!-- 分类筛选 -->
+    <div class="filter-section">
+      <div class="filter-buttons" id="filterButtons">
+        <button class="filter-btn active" onclick="filterByCategory('all')">全部知识点</button>
+      </div>
+    </div>
+
+    <!-- 统计信息 -->
+    <div class="text-center text-sm text-muted spacing-md" id="statsText">
+      显示 100 个知识点
+    </div>
+
+    <!-- 知识点网格 -->
+    <div class="items-grid" id="itemsGrid">
+      <!-- 动态加载内容 -->
+    </div>
+
+    <!-- 无结果提示 -->
+    <div class="text-center spacing-xl hidden" id="noResults">
+      <h3>未找到匹配的知识点</h3>
+      <p class="text-muted">请尝试其他搜索词或筛选条件</p>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script type="module">
+    import { WordRoots } from './js/wordData.js';
+    import { isMastered } from './js/storage.js';
+
+    let filteredItems = [...WordRoots];
+    let currentCategory = 'all';
+
+    // 渲染知识点列表
+    function renderItems() {
+      const grid = document.getElementById('itemsGrid');
+      const noResults = document.getElementById('noResults');
+      const statsText = document.getElementById('statsText');
+      
+      if (filteredItems.length === 0) {
+        grid.innerHTML = '';
+        noResults.classList.remove('hidden');
+        statsText.textContent = '未找到匹配的知识点';
+        return;
+      }
+      
+      noResults.classList.add('hidden');
+      statsText.textContent = `显示 ${filteredItems.length} 个知识点`;
+      
+      grid.innerHTML = filteredItems.map(item => {
+        const mastered = isMastered(item.id);
+        const masteredIcon = mastered ? '★' : '';
+        
+        return `
+          <div class="card item-card" onclick="goToDetail(${item.id})">
+            <div class="item-header">
+              <h3 class="item-title">
+                ${masteredIcon} ${item.root}
+              </h3>
+              <span class="item-category">${item.origin}</span>
+            </div>
+            <p class="item-meaning">${item.meaning}</p>
+            <p class="item-description">${item.description}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 跳转到详情页
+    window.goToDetail = function(id) {
+      window.location.href = `root-detail.html?id=${id}`;
+    };
+
+    // 按分类筛选
+    window.filterByCategory = function(category) {
+      currentCategory = category;
+      
+      // 更新按钮状态
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+      
+      // 应用筛选
+      applyFilters();
+    };
+
+    // 搜索筛选
+    window.filterItems = function() {
+      applyFilters();
+    };
+
+    // 应用所有筛选条件
+    function applyFilters() {
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+      
+      filteredItems = WordRoots.filter(item => {
+        // 分类筛选
+        const categoryMatch = currentCategory === 'all' || item.origin === currentCategory;
+        
+        // 搜索筛选
+        const searchMatch = searchTerm === '' || 
+          item.root.toLowerCase().includes(searchTerm) ||
+          item.meaning.toLowerCase().includes(searchTerm) ||
+          item.description.toLowerCase().includes(searchTerm) ||
+          item.origin.toLowerCase().includes(searchTerm);
+        
+        return categoryMatch && searchMatch;
+      });
+      
+      renderItems();
+    }
+
+    // 获取所有分类
+    function getCategories() {
+      const categories = [...new Set(WordRoots.map(item => item.origin))];
+      return categories;
+    }
+
+    // 初始化分类按钮
+    function initializeFilters() {
+      const filterButtons = document.getElementById('filterButtons');
+      const categories = getCategories();
+      
+      // 保留"全部知识点"按钮，添加动态分类按钮
+      const allButton = filterButtons.querySelector('.filter-btn');
+      filterButtons.innerHTML = '';
+      filterButtons.appendChild(allButton);
+      
+      categories.forEach(category => {
+        const button = document.createElement('button');
+        button.className = 'filter-btn';
+        button.textContent = category;
+        button.onclick = function() { filterByCategory(category); };
+        filterButtons.appendChild(button);
+      });
+    }
+
+    // 键盘搜索快捷键
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+        e.preventDefault();
+        document.getElementById('searchInput').focus();
+      }
+      
+      if (e.key === 'Escape') {
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput === document.activeElement) {
+          searchInput.value = '';
+          filterItems();
+          searchInput.blur();
+        }
+      }
+    });
+
+    // 搜索框快捷键提示
+    function addSearchHints() {
+      const searchInput = document.getElementById('searchInput');
+      const originalPlaceholder = searchInput.placeholder;
+      
+      searchInput.addEventListener('focus', () => {
+        searchInput.placeholder = '输入关键词搜索... (ESC 清空)';
+      });
+      
+      searchInput.addEventListener('blur', () => {
+        searchInput.placeholder = originalPlaceholder;
+      });
+    }
+
+    // 初始化
+    document.addEventListener('DOMContentLoaded', () => {
+      initializeFilters();
+      renderItems();
+      addSearchHints();
+    });
+
+    // 监听掌握状态变化
+    window.addEventListener('masteredChanged', () => {
+      renderItems();
+    });
+  </script>
+</body>
+</html>

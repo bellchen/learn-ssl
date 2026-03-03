@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>腾讯云SSL证书学习站</title>
+  <meta name="description" content="基于腾讯云 SSL 证书产品体系，涵盖 SSL/TLS 基础原理、CA 与证书链、证书类型与域名类型、证书品牌、服务器部署、国密标准、证书管理、自动化托管、行业合规等十四大技术方向，系统掌握企业级 SSL 证书管理的完整知识体系。">
+  <meta name="keywords" content="SSL证书,HTTPS,TLS,腾讯云SSL,证书部署,证书管理,国密证书,学习">
+  <meta name="author" content="腾讯云SSL证书学习站">
+  <meta name="language" content="zh-CN">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://learn-ssl.vercel.app/">
+  <meta property="og:title" content="腾讯云SSL证书学习站">
+  <meta property="og:description" content="100个核心知识点，系统掌握SSL证书全生命周期管理">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://learn-ssl.vercel.app/">
+  <meta property="og:image" content="https://learn-ssl.vercel.app/icon-512.png">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="腾讯云SSL证书学习站">
+  <meta name="twitter:description" content="100个核心知识点，系统掌握SSL证书全生命周期管理">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔒</text></svg>">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#3B82F6">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SSL证书学习">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/minimal.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <div class="nav-content">
+        <a href="index.html" class="nav-brand">腾讯云SSL证书学习站</a>
+        <ul class="nav-links">
+          <li><a href="learn.html" class="nav-link">学习</a></li>
+          <li><a href="flashcard.html" class="nav-link">闪卡</a></li>
+          <li><a href="roots.html" class="nav-link">索引</a></li>
+          <li><a href="progress.html" class="nav-link">进度</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero-title">
+        <div>100个核心知识点</div>
+        <div>掌握腾讯云SSL证书</div>
+        <div>的完整技术体系</div>
+      </h1>
+      <p class="hero-subtitle">从加密原理到证书部署，系统学习 SSL/TLS 证书全生命周期管理能力</p>
+      <div class="hero-cta">
+        <a href="learn.html" class="btn btn-primary">开始第一个知识点 →</a>
+        <a href="flashcard.html" class="btn btn-secondary">闪卡复习</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="stats-grid">
+      <div class="card stat-card">
+        <div class="stat-value">100</div>
+        <div class="stat-label">知识点</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-value">14大</div>
+        <div class="stat-label">技术方向</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-value">15分钟</div>
+        <div class="stat-label">每日精进</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo-section">
+    <div class="container">
+      <h2 class="demo-title">核心知识点预览</h2>
+      <div class="demo-cards" id="demoCards"></div>
+    </div>
+  </section>
+
+  <footer class="spacing-3xl">
+    <div class="container-narrow text-center">
+      <h2 class="text-3xl font-semibold spacing-lg">让HTTPS安全触手可及</h2>
+      <p class="text-lg text-muted spacing-lg">
+        基于腾讯云 SSL 证书产品体系，涵盖 SSL/TLS 基础原理、CA 与证书链、证书类型与域名类型、证书品牌选择、证书申请审核、多种服务器部署、国密标准证书、证书管理续期、自动化托管、计费价格、常见排错、安全最佳实践、行业合规、腾讯云生态集成等十四大技术方向。从对称加密到 HTTPS 协议，从 Nginx 部署到国密双证书，掌握企业级 SSL 证书管理的完整知识体系。
+      </p>
+      <div class="spacing-lg">
+        <a href="learn.html" class="btn btn-primary">开始学习</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { WordRoots } from './js/wordData.js';
+    import { siteConfig } from './js/siteConfig.js';
+
+    function loadDemoCards() {
+      const demoContainer = document.getElementById('demoCards');
+      if (!demoContainer) return;
+      const demoCount = siteConfig.hero.animation.demoCount || 5;
+      const demoItems = WordRoots.slice(0, demoCount);
+      demoContainer.innerHTML = demoItems.map(item => `
+        <div class="card demo-card card-interactive" onclick="window.location.href='root-detail.html?id=${item.id}'">
+          <div class="demo-card-header">
+            <h3 class="demo-card-title">${item.root}</h3>
+            <span class="demo-card-category">${item.origin}</span>
+          </div>
+          <p class="demo-card-description">${item.meaning}</p>
+        </div>
+      `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', loadDemoCards);
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(err => console.log('SW registration failed:', err));
+      });
+    }
+  </script>
+</body>
+</html>
